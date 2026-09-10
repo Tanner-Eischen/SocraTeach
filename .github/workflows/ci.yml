@@ -10,26 +10,32 @@ jobs:
   backend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
       - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run lint
       - run: npm run build
       - run: npm run test:unit
 
   frontend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
       - working-directory: client
         run: npm ci
       - working-directory: client
+        run: npm audit --audit-level=high
+      - working-directory: client
+        run: npm run lint
+      - working-directory: client
         run: npm run build
       - working-directory: client
-        run: npm test
+        run: npm test -- --run

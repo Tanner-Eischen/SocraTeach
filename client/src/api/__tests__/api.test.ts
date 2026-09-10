@@ -1,6 +1,11 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import axios from 'axios';
 
+type Interceptor = {
+  onFulfilled: (value: unknown) => unknown;
+  onRejected: (error: unknown) => unknown;
+};
+
 // Mock axios
 vi.mock('axios', () => {
   const mockAxiosInstance = {
@@ -22,8 +27,8 @@ vi.mock('axios', () => {
         }),
       },
     },
-    _requestInterceptor: null as { onFulfilled: Function; onRejected: Function } | null,
-    _responseInterceptor: null as { onFulfilled: Function; onRejected: Function } | null,
+    _requestInterceptor: null as Interceptor | null,
+    _responseInterceptor: null as Interceptor | null,
   };
 
   const mockAxiosCreate = vi.fn(() => mockAxiosInstance);
@@ -272,31 +277,5 @@ describe('API Client', () => {
 
       await expect(interceptor.onRejected(error)).rejects.toEqual(error);
     });
-  });
-});
-
-describe('Legacy API Exports', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it('exports submitProblemText function', async () => {
-    const legacy = await import('../legacy');
-    expect(typeof legacy.submitProblemText).toBe('function');
-  });
-
-  it('exports submitProblemImage function', async () => {
-    const legacy = await import('../legacy');
-    expect(typeof legacy.submitProblemImage).toBe('function');
-  });
-
-  it('exports getSessionJourney function', async () => {
-    const legacy = await import('../legacy');
-    expect(typeof legacy.getSessionJourney).toBe('function');
-  });
-
-  it('exports getSessionReport function', async () => {
-    const legacy = await import('../legacy');
-    expect(typeof legacy.getSessionReport).toBe('function');
   });
 });

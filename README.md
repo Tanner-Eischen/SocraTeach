@@ -1,14 +1,14 @@
 # Socrates
 
+[![CI](https://github.com/Tanner-Eischen/SocratesTutoring/actions/workflows/ci.yml/badge.svg)](https://github.com/Tanner-Eischen/SocratesTutoring/actions/workflows/ci.yml)
+
 A Socratic tutoring application that asks guiding questions instead of giving answers.
 
 ---
 
 ## For Reviewers
 
-**Try it:**
-- **Live:** [socrates.up.railway.app](https://socrates.up.railway.app)
-- **Demo login:** `demo@socrates.ai` / `password123`
+There is no verified public deployment at this time. The former Railway URL is not associated with this repository.
 
 **Run locally:**
 ```bash
@@ -136,15 +136,19 @@ client/
 
 ## Testing
 
+The CI workflow builds and tests the backend and React client independently on Node.js 24. To run the same checks locally:
+
 ```bash
-# Backend unit tests
+# Backend build and unit tests
+npm ci
+npm run build
 npm run test:unit
 
-# Frontend tests
-cd client && npm test
-
-# Frontend coverage
-cd client && npm run test:coverage
+# Frontend build and tests
+cd client
+npm ci
+npm run build
+npm test -- --run
 ```
 
 ---
